@@ -1,0 +1,123 @@
+---
+title: Changelog
+description: Track the evolution of 599429708 with detailed release notes. See recent updates, new features, and fixes that enhance image generation quality and performance.
+---
+
+## Recent Updates
+
+Stay current with the latest enhancements to 599429708. You receive automatic updates through the SDK or API client. Review changes below to understand improvements in prompt rendering, image quality, and cyberpunk-style generation.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Enhanced cyberpunk style rendering with dynamic neon glows and holographic depth for prompts describing future libraries and AR elements.
+
+## Improvements
+
+- Optimized rendering pipeline for `<1024x1024>` images, reducing generation time by 30%.
+
+## Bug Fixes
+
+- Fixed artifacts in AR glasses and robot elements during high-contrast scenes.
+- Resolved color bleeding in blue-white cyberpunk palettes.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature"]}>
+
+## New Features
+
+- Added support for larger image sizes up to `2048x2048`, enabling detailed cityscape backgrounds.
+- Introduced prompt validation for cyberpunk-specific descriptors like `赛博朋克风`.
+
+## Improvements
+
+- Better handling of multi-language prompts with JSON payloads.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## Initial Release
+
+- Core prompt-based image generation with support for `1024x1024` resolution.
+- Full cyberpunk theme integration: holographic bookshelves, AR reading, robot assistants.
+- API endpoint at `https://api.example.com/generate`.
+
+## Breaking Changes
+
+- Initial schema requires `prompt` and `size` fields in requests.
+
+</Update>
+
+## How to Update
+
+Follow these steps to ensure you run the latest version of the 599429708 SDK.
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+    Verify your installed version using the CLI or code.
+
+    <CodeGroup tabs="Node.js,Python">
+      ```javascript
+      import { version } from '599429708-sdk';
+      console.log(`Current version: ${version}`);
+      ```
+      ```python
+      import 599429708
+      print(f"Current version: {599429708.__version__}")
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Update SDK" icon="download">
+    Run the update command for your platform.
+
+    <Tabs>
+      <Tab title="npm" icon="package">
+        ```bash
+        npm update 599429708-sdk
+        ```
+      </Tab>
+      <Tab title="pip" icon="python">
+        ```bash
+        pip install --upgrade 599429708-sdk
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Verify Update" icon="check-circle">
+    Test a generation request to confirm improvements.
+
+    <Callout kind="tip">
+      Use a cyberpunk prompt like the original library scene to see rendering upgrades.
+    </Callout>
+  </Step>
+</Steps>
+
+## Upcoming Features
+
+Preview what's next for 599429708. These enhancements focus on interactivity and customization.
+
+<Columns cols={2}>
+  <Card title="Interactive Prompts" icon="zap" href="/quickstart">
+    Edit generated images in real-time via AR previews.
+  </Card>
+  <Card title="Custom Palettes" icon="palette" href="/configuration">
+    Define brand colors like `#3B82F6` for cyberpunk scenes.
+  </Card>
+  <Card title="Batch Generation" icon="layers" href="#">
+    Generate multiple variations from one prompt.
+  </Card>
+  <Card title="Webhook Integration" icon="link" href="#">
+    Receive images at `https://your-webhook-url.com/webhook`.
+  </Card>
+</Columns>
+
+<Expandable title="Full Version History" default-open="false">
+  Access older releases via the [GitHub repository](https://github.com/example/599429708).
+</Expandable>
+
+<Callout kind="info">
+  Report issues or suggest features on GitHub. Check your version regularly to benefit from performance gains in cyberpunk rendering.
+</Callout>

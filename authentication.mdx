@@ -1,0 +1,190 @@
+---
+title: Authentication and API Keys
+description: Securely access the 599429708 API using API keys or tokens. This page explains how to obtain, manage, and use authentication methods to protect your requests.
+---
+
+## Overview
+
+Access the 599429708 API endpoints securely with API keys. You generate keys from the dashboard and include them in every request header. This protects your account and enforces rate limits. The API supports long-lived API keys and short-lived tokens for different use cases.
+
+<Callout kind="info">
+  All requests to `https://api.example.com` require authentication. Unauthenticated requests return a `401 Unauthorized` error.
+</Callout>
+
+## Authentication Methods
+
+Choose between API keys for general use and bearer tokens for session-based access.
+
+<Columns cols={2}>
+  <Card title="API Key" icon="key" href="#generate-api-key">
+    Long-lived keys for server-side integrations. Generate once and reuse.
+  </Card>
+  <Card title="Bearer Token" icon="shield" href="#bearer-token">
+    Short-lived tokens for client-side apps. Renew automatically.
+  </Card>
+</Columns>
+
+## Generate an API Key
+
+Create keys directly from your dashboard.
+
+<Steps>
+  <Step title="Log In" icon="log-in">
+    Visit [https://dashboard.example.com](https://dashboard.example.com) and sign in with your account.
+  </Step>
+  <Step title="Navigate to Keys" icon="settings">
+    Go to **Account** > **API Keys**.
+  </Step>
+  <Step title="Create Key" icon="plus">
+    Click **Generate New Key**. Copy the key immediately—it won't show again.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Label your keys (e.g., "Production App") for easy management.
+</Callout>
+
+## Include Keys in Requests
+
+Add the key to the `Authorization` header as `Bearer YOUR_API_KEY`.
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token format: `Bearer sk-599429708-your-key-here`.
+</ParamField>
+
+Use this in all API calls, like generating images.
+
+<CodeGroup tabs="JavaScript,cURL,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/images/generate', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      prompt: 'A cyberpunk library with holographic bookshelves',
+      size: '1024x1024'
+    })
+  });
+  ```
+  ```bash
+  curl -X POST https://api.example.com/v1/images/generate \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "prompt": "A cyberpunk library with holographic bookshelves",
+      "size": "1024x1024"
+    }'
+  ```
+  ```python
+  import requests
+
+  headers = {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+  }
+  data = {
+      'prompt': 'A cyberpunk library with holographic bookshelves',
+      'size': '1024x1024'
+  }
+  response = requests.post('https://api.example.com/v1/images/generate', headers=headers, json=data)
+  ```
+</CodeGroup>
+
+<Response tabs="200,401">
+  ```json
+  {
+    "id": "img_abc123",
+    "status": "success",
+    "image_url": "https://cdn.example.com/img_abc123.png"
+  }
+  ```
+  ```json
+  {
+    "error": "Unauthorized",
+    "message": "Invalid or missing API key"
+  }
+  ```
+</Response>
+
+## Handle Token Expiration and Renewal
+
+API keys do not expire, but bearer tokens last 24 hours. Renew proactively.
+
+<Tabs>
+  <Tab title="JavaScript Renewal" icon="code">
+    ```javascript
+    async function renewToken() {
+      const refreshResponse = await fetch('https://api.example.com/v1/auth/renew', {
+        headers: { 'Authorization': 'Bearer YOUR_REFRESH_TOKEN' }
+      });
+      const { access_token } = await refreshResponse.json();
+      // Store new access_token
+    }
+    ```
+  </Tab>
+  <Tab title="Dashboard Renewal" icon="settings">
+    Regenerate keys anytime from **Account** > **API Keys**. Old keys continue working until deleted.
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced: Rotate Keys" default-open="false">
+  Implement key rotation by generating a new key, updating your app, then deleting the old one.
+
+  ```javascript
+  // Update config with new key
+  const newKey = 'Bearer sk-599429708-new-key-here';
+  // Test new key, then delete old via dashboard API
+  ```
+</Expandable>
+
+## Security Best Practices
+
+Protect your keys to prevent unauthorized access.
+
+<Columns cols={2}>
+  <Card title="Do" icon="check-circle">
+    - Store in environment variables: `process.env.API_KEY`
+    - Use HTTPS only
+    - Rotate keys regularly
+  </Card>
+  <Card title="Don't" icon="x-circle">
+    - Commit keys to Git
+    - Log keys in production
+    - Share keys publicly
+  </Card>
+</Columns>
+
+<Callout kind="danger">
+  Never expose keys in client-side code. Use server-side proxies for web apps.
+</Callout>
+
+## Rate Limits
+
+Authentication ties directly to rate limits. Free keys get `100 requests/minute`; paid plans scale up.
+
+| Plan     | Limit              | Scope     |
+|----------|--------------------|-----------|
+| Free     | `100/min`, `1000/day` | Per key  |
+| Pro      | `1000/min`, `100k/day` | Per key |
+| Enterprise | Custom           | Per org  |
+
+Exceeded limits return `429 Too Many Requests`. Implement exponential backoff.
+
+```javascript
+// Backoff example
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function retryWithBackoff(fn, retries = 3) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      if (err.status !== 429) throw err;
+      await delay(1000 * Math.pow(2, i));
+    }
+  }
+}
+```
+
+Monitor usage at [https://dashboard.example.com/usage](https://dashboard.example.com/usage).
